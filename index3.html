@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cutu · love page 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Neue', 'Arial', cursive, sans-serif;
+      background: linear-gradient(145deg, #fec8cd 0%, #ffe4b5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      transition: background 0.5s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* floating hearts background (super cute) */
+    body::before {
+      content: "❤️ 💖 💕 💗 💓 💘 💝";
+      position: absolute;
+      font-size: 2.2rem;
+      width: 100%;
+      top: 10px;
+      left: 0;
+      opacity: 0.15;
+      white-space: nowrap;
+      animation: floatHearts 16s infinite linear;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatHearts {
+      0% { transform: translateX(-20%); filter: hue-rotate(0deg); }
+      50% { transform: translateX(10%); filter: hue-rotate(15deg); }
+      100% { transform: translateX(-20%); filter: hue-rotate(0deg); }
+    }
+
+    .page {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 60px 60px 40px 40px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 30px 45px rgba(253, 120, 140, 0.25),
+                  inset 0 2px 10px rgba(255, 255, 255, 0.7);
+      border: 3px solid rgba(255, 220, 230, 0.9);
+      max-width: 650px;
+      width: 90%;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      z-index: 10;
+      margin: 1.5rem;
+    }
+
+    /* extra sparkle on hover */
+    .page:hover {
+      transform: scale(1.01) translateY(-6px);
+      box-shadow: 0 40px 55px rgba(255, 140, 170, 0.4), 0 0 0 4px #fff9f0;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #b3404a;
+      text-shadow: 5px 5px 0 #ffc2c9, 0 2px 20px #ffe0e5;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+      word-break: break-word;
+      animation: wobble 3s infinite ease-in-out;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-1.5deg) scale(1.02); }
+      75% { transform: rotate(1.5deg) scale(1.02); }
+    }
+
+    /* cute image */
+    .cute {
+      border-radius: 50% 50% 40% 40%;
+      width: 280px;
+      max-width: 80%;
+      height: auto;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      filter: brightness(1.08) saturate(1.2) drop-shadow(0 14px 18px #fca5a5);
+      border: 6px solid white;
+      box-shadow: 0 0 0 5px #ffb7c5, 0 25px 35px #faa6b4;
+      transition: 0.5s ease;
+      margin: 20px 0 15px;
+    }
+
+    .cute:hover {
+      filter: brightness(1.15) saturate(1.4) hue-rotate(2deg);
+      transform: scale(1.02) rotate(1.2deg);
+      box-shadow: 0 0 0 8px #ffe2e8, 0 35px 45px #ff98ab;
+    }
+
+    /* button super style */
+    button {
+      padding: 16px 40px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 12px 12px;
+      background: white;
+      box-shadow: 0 8px 0 #b34b5a, 0 12px 25px rgba(200, 80, 100, 0.3);
+      transition: all 0.12s linear, box-shadow 0.25s, transform 0.2s, background 0.2s;
+      font-family: 'Comic Neue', cursive;
+      letter-spacing: 1.5px;
+      border: 2px solid #fff9f9;
+      color: #6b2e38;
+      position: relative;
+      display: inline-block;
+      min-width: 150px;
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0 #942f41, 0 18px 35px #ffa5b9;
+      filter: brightness(1.1);
+    }
+
+    button:active {
+      transform: translateY(5px);
+      box-shadow: 0 4px 0 #942f41;
+    }
+
+    /* yes button (green but cutified) */
+    #yes {
+      background: #ffb3c6;  /* soft pink instead of plain green */
+      background: linear-gradient(145deg, #ffb8d0, #ff9eb0);
+      color: #4f1d27;
+      box-shadow: 0 8px 0 #b34b67, 0 12px 25px #ffb6c1;
+    }
+
+    #yes:hover {
+      background: #ffc1d6;
+      box-shadow: 0 10px 0 #a13f55, 0 18px 35px #ffb0c0;
+    }
+
+    /* no button — but it's cute too! */
+    #no {
+      background: #ffe0b5;
+      background: linear-gradient(135deg, #ffe6cd, #ffcfb0);
+      color: #793b3b;
+      box-shadow: 0 8px 0 #d2696e, 0 12px 25px #fbbc9e;
+      position: absolute;   /* to move around */
+      transition: left 0.15s ease, top 0.15s ease, box-shadow 0.2s;
+      z-index: 50;
+      border: 3px dotted #fff3ee;
+    }
+
+    #no:hover {
+      background: #ffe2c2;
+      box-shadow: 0 10px 0 #b85f64, 0 18px 35px #ffb699;
+      cursor: grabbing;
+    }
+
+    /* hy button */
+    #hy {
+      background: #b0e0ff;
+      background: linear-gradient(145deg, #b5dcff, #9fc5ff);
+      color: #232b57;
+      box-shadow: 0 8px 0 #5d76a3, 0 12px 25px #b2d3ff;
+      font-size: 2.2rem;
+      padding: 16px 55px;
+    }
+
+    /* extra cute elements */
+    .page::after {
+      content: "✨💞✨";
+      font-size: 2rem;
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.6;
+      filter: drop-shadow(0 0 6px hotpink);
+      white-space: nowrap;
+    }
+
+    /* page2 special layout (so the absolute NO doesn't break) */
+    #page2 {
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 500px) {
+      h1 { font-size: 2rem; }
+      button { font-size: 1.4rem; padding: 12px 25px; min-width: 120px; }
+      .page { padding: 1.5rem; }
+    }
+
+    /* extra hover effect on h1 */
+    h1:hover {
+      animation: none;
+      transform: scale(1.02);
+      color: #d43b4b;
+      text-shadow: 0 0 15px pink, 5px 5px 0 #ffe2e2;
+    }
+
+    /* make the image container sparkle */
+    .img-wrapper {
+      display: inline-block;
+      position: relative;
+    }
+
+    .img-wrapper::before {
+      /* content: " 💖"; */
+      font-size: 2rem;
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 8px 10px #ff889a);
+      z-index: 22;
+    }
+
+    /* sparkle hover for whole page2 */
+    #page2:hover ~ body {
+      background: #ffe2e8;
+    }
+
+    /* bonus little paw print? no why not */
+    body::after {
+      content: "🐾🐾🐾";
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      opacity: 0.2;
+      font-size: 2rem;
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+  </style>
+  <!-- cute font -->
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page" id="page1">
+    <h1>Hello cutu 😍😘💞</h1>
+    <div class="img-wrapper">
+      <img class="cute" src="./image.png" alt="cute kitty loves you">
+    </div>
+    <br>
+    <button id="hy" onclick="openPage2()">Hy 💖</button>
+    <!-- note: "Hy" is cute typo, we keep it -->
+  </div>
+
+  <!-- PAGE 2 (hidden initially) -->
+  <div class="page" id="page2" style="display: none;">
+    <h1>Do you know you love me? 😘</h1>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: center; margin-top: 20px; position: relative;">
+      <button id="yes" onclick="love()">Yes 💝</button>
+      <button id="no" onmouseover="moveButton()" onmousemove="moveButton()">No 🥲</button>
+    </div>
+    <p style="margin-top: 3rem; font-size: 1.3rem; color: #a64d4d; opacity: 0.8;">(the no button is shy ~ try to catch it)</p>
+  </div>
+
+  <script>
+    function openPage2() {
+      document.getElementById("page1").style.display = "none";
+      const page2 = document.getElementById("page2");
+      page2.style.display = "flex";  // flex for proper alignment
+      page2.style.flexDirection = "column";
+      // add a tiny surprise effect
+      page2.style.animation = "wobble 0.5s";
+      setTimeout(() => page2.style.animation = "", 600);
+    }
+
+    function love() {
+      // super cute alert with emojis
+      alert("💖 I knew it 😍 Love you tooooo! Hoorain💖💕");
+      confirm("Ya 1 Bhaut Effort Wala Mazak Tha Ok to Bura Nahi Maniya Ga 😁😅😅😎")
+      // extra: create floating heart (simple)
+      const heart = document.createElement("span");
+      heart.innerHTML = "💘";
+      heart.style.position = "fixed";
+      heart.style.left = "50%";
+      heart.style.top = "50%";
+      heart.style.fontSize = "5rem";
+      heart.style.pointerEvents = "none";
+      heart.style.zIndex = "999";
+      heart.style.transform = "translate(-50%, -50%)";
+      heart.style.animation = "floatHearts 1s ease-out forwards";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    }
+
+    function moveButton() {
+      const button = document.getElementById("no");
+      const page2 = document.getElementById("page2");
+      // get page2 bounding rect to keep button roughly inside
+      const rect = page2.getBoundingClientRect();
+      
+      // but we also want it to stay within visible area, and not go too near edges.
+      // random offset but relative to viewport, but we restrict to page2 area nicely
+      let x = Math.random() * (window.innerWidth - 220);  // avoid right edge
+      let y = Math.random() * (window.innerHeight - 150); // avoid bottom
+      
+      // also try to keep inside page2 for cute factor? but we want playful runaway.
+      // optional: clamp loosely to window
+      x = Math.min(window.innerWidth - 180, Math.max(20, x));
+      y = Math.min(window.innerHeight - 130, Math.max(50, y));
+      
+      // directly apply, but with slight transition already in css
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+      
+      // bonus: change text on run
+      const texts = ["nuh uh 💕", "not me 😋", "noo 💔", "try again 💗", "catch me🌸", "so close 💫"];
+      button.innerText = texts[Math.floor(Math.random() * texts.length)];
+      
+      // also make it rotate slightly for fun
+      button.style.transform = `rotate(${Math.random() * 6 - 3}deg)`;
+    }
+
+    // initialize no button position on page2 load (so it's not stuck top-left)
+    window.onload = function() {
+      // ensure no button starts at a safe position inside page2
+      setTimeout(() => {
+        if (document.getElementById("page2").style.display !== "none") {
+          moveButton();
+        }
+      }, 100);
+    };
+
+    // when page2 becomes visible, move no button to a random spot
+    // also call moveButton when mouse just gets close (onmouseover) — already.
+    // additionally move if mouse moves near — using onmousemove? might be too frantic but fun
+    // keep onmouseover, and also call onmousemove for extra shyness? but we put both.
+    // to not be too crazy, just keep over (and mousemove also) but we can debounce?
+    // but simple is cute :3
+    
+    // also we can move it when you try to click near, using onclick, but no need, just hover.
+
+    // and also on touch for mobile? simple.
+    let moveTimer;
+    document.getElementById("no")?.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveButton();
+    });
+
+    // extra: if page2 shown, ensure no button moves after a second (already)
+
+    // calling moveButton when mouse moves near button area? we already have onmouseover and onmousemove (but onmousemove spams a bit)
+    // to reduce spam but keep cuteness: 
+    const noBtn = document.getElementById("no");
+    if (noBtn) {
+      noBtn.addEventListener("mousemove", (e) => {
+        // throttle a little 
+        if (!moveTimer) {
+          moveTimer = setTimeout(() => {
+            moveButton();
+            clearTimeout(moveTimer);
+            moveTimer = null;
+          }, 50); // tiny delay
+        }
+      });
+    }
+    // we keep onmouseover in html also for redundancy
+
+    // also adapt for window resize: move button back into visible range
+    window.addEventListener("resize", () => {
+      if (document.getElementById("page2").style.display !== "none") {
+        moveButton();
+      }
+    });
+
+  </script>
+
+</body>
+</html>
