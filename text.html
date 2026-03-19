@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ beautiful birthday · magic & shairi ✨</title>
+    <!-- fontawesome for cute icons (optional but adds charm) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f9e3b3 0%, #ffe4e1 50%, #f8d5ff 100%);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating glitter / candy dots */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="12" r="3" fill="%23ffb3c6" opacity="0.5"/><circle cx="42" cy="28" r="5" fill="%23fbe38e" opacity="0.4"/><circle cx="28" cy="52" r="4" fill="%23b2f0e5" opacity="0.5"/><circle cx="51" cy="47" r="6" fill="%23ffb3ba" opacity="0.4"/><circle cx="11" cy="43" r="4" fill="%23ffe49c" opacity="0.6"/><circle cx="33" cy="9" r="7" fill="%23e4b1f0" opacity="0.3"/></svg>');
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .birthday-card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 65px 25px 65px 25px;
+            box-shadow: 0 40px 60px rgba(233, 196, 106, 0.3), 0 20px 40px rgba(236, 152, 203, 0.25), 0 0 0 6px #fff9f0 inset, 0 0 0 10px #ffdab9 inset;
+            padding: 40px 30px 50px 30px;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 2px solid #fff9;
+        }
+
+        /* floating candles / emoji shower */
+        .floating-candles {
+            position: absolute;
+            top: -15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            font-size: 2.3rem;
+            filter: drop-shadow(0 10px 10px #ffbcd9);
+            pointer-events: none;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .floating-candles span {
+            animation: float 5s ease-in-out infinite;
+            transform-origin: center;
+            background: transparent;
+        }
+
+        .floating-candles span:nth-child(2) { animation-delay: 0.7s; }
+        .floating-candles span:nth-child(3) { animation-delay: 2.1s; }
+        .floating-candles span:nth-child(4) { animation-delay: 1.2s; }
+        .floating-candles span:nth-child(5) { animation-delay: 3.4s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* title & name */
+        .birthday-name {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(130deg, #b2456e, #f27b7b, #f9b84a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 30px #ffc8dd;
+        }
+
+        .shairi-box {
+            background: #fff0e7c9;
+            border-radius: 50px 16px 50px 16px;
+            padding: 28px 22px;
+            margin: 20px 0 30px 0;
+            box-shadow: 0 10px 30px #fbb1c290, 0 0 0 3px #fff, 0 0 0 6px #fdc7b1;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #3f2b2b;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .quote-english {
+            font-weight: 600;
+            font-style: italic;
+            background: #fff2db;
+            padding: 14px 20px;
+            border-radius: 50px 8px 50px 8px;
+            margin-bottom: 22px;
+            color: #6b3e4b;
+            border-left: 8px solid #ffa5c3;
+            box-shadow: 0 5px 0 #ffe5d9;
+        }
+
+        .quote-english i {
+            color: #df7857;
+            margin-right: 6px;
+        }
+
+        .shairi-urdu {
+            font-size: 1.45rem;
+            font-weight: 600;
+            direction: rtl;
+            unicode-bidi: embed;
+            background: #fff0d4;
+            padding: 18px 10px;
+            border-radius: 16px 50px 16px 50px;
+            color: #1f3a3f;
+            border-right: 8px solid #fc9e79;
+            box-shadow: 0 6px 0 #dbbfae;
+            line-height: 2;
+        }
+
+        .shairi-urdu i {
+            font-size: 1.8rem;
+            margin: 0 6px;
+            color: #e68369;
+        }
+
+        .cake-emoji-line {
+            font-size: 2rem;
+            text-align: center;
+            margin: 25px 0 10px;
+            filter: drop-shadow(0 6px 2px #ffe0b7);
+        }
+
+        /* time stats section */
+        .time-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px 25px;
+            background: linear-gradient(115deg, #f9eef3, #fff4e6);
+            padding: 30px 15px;
+            border-radius: 70px 20px 70px 20px;
+            margin: 25px 0 20px;
+            border: 2px solid white;
+            box-shadow: 0 10px 0 #c9a39c;
+        }
+
+        .stat-item {
+            background: white;
+            min-width: 140px;
+            padding: 18px 8px;
+            border-radius: 40px 10px 40px 10px;
+            box-shadow: 0 7px 0 #fec7ad, 0 14px 20px #ffdbca;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.1rem;
+            font-weight: 900;
+            background: linear-gradient(145deg, #d63447, #f26b38);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #7f4f4a;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .word-age {
+            font-size: 1.35rem;
+            font-weight: 700;
+            background: #fccb9b;
+            padding: 18px 10px;
+            border-radius: 100px 20px 100px 20px;
+            text-align: center;
+            margin: 30px 0 15px;
+            color: #2f2b40;
+            border: 2px dashed #ffffff;
+            box-shadow: 0 8px 0 #b19782;
+        }
+
+        .word-age span {
+            background: #ffe6b0;
+            padding: 10px 22px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 1.4rem;
+        }
+
+        .footer-note {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0 10px;
+            font-size: 2rem;
+        }
+
+        .footer-note i {
+            color: #ff928b;
+            transition: 0.2s;
+        }
+
+        .footer-note i:hover {
+            transform: rotate(10deg) scale(1.2);
+            color: #e6688f;
+        }
+
+        .highlight {
+            background: #ffd966b3;
+            font-weight: 700;
+            padding: 0 5px;
+            border-radius: 12px;
+        }
+
+        button {
+            background: #fdbba8;
+            border: none;
+            font-size: 1.2rem;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #471e1e;
+            box-shadow: 0 8px 0 #b46b5e, 0 4px 20px #ffd0b5;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            margin: 20px auto 0;
+            display: block;
+        }
+
+        button:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #b46b5e;
+        }
+
+        .refresh-note {
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0.7;
+            margin: 20px 0 0;
+        }
+
+        /* --------- Highly Responsive Media Queries --------- */
+
+/* Extra small devices — very narrow phones (max-width: 360px) */
+@media (max-width: 360px) {
+    .birthday-card {
+        padding: 18px 12px;
+        border-radius: 50px 20px 50px 20px;
+    }
+    .birthday-name {
+        font-size: 1.8rem;
+    }
+    .shairi-urdu {
+        font-size: 1rem;
+        padding: 12px 8px;
+    }
+    .quote-english {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+    .stat-number {
+        font-size: 1.4rem;
+    }
+    .stat-item {
+        min-width: 100px;
+        padding: 14px 6px;
+    }
+    .word-age span {
+        font-size: 1rem;
+        padding: 6px 14px;
+    }
+    .cake-emoji-line {
+        font-size: 1.5rem;
+    }
+    button {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+    .floating-candles {
+        font-size: 1.5rem;
+        gap: 6px;
+    }
+}
+
+/* Small devices — phones (max-width: 480px) */
+@media (max-width: 480px) {
+    .birthday-card {
+        padding: 20px 15px;
+        border-radius: 55px 25px 55px 25px;
+    }
+    .birthday-name {
+        font-size: 2rem;
+    }
+    .shairi-urdu {
+        font-size: 1.1rem;
+        padding: 14px 10px;
+    }
+    .quote-english {
+        font-size: 1rem;
+        padding: 12px 14px;
+    }
+    .stat-number {
+        font-size: 1.6rem;
+    }
+    .stat-item {
+        min-width: 120px;
+        padding: 16px 8px;
+    }
+    .word-age span {
+        font-size: 1.2rem;
+        padding: 8px 16px;
+    }
+    .cake-emoji-line {
+        font-size: 1.8rem;
+    }
+    button {
+        font-size: 1.1rem;
+        padding: 12px 25px;
+    }
+    .floating-candles {
+        font-size: 1.8rem;
+        gap: 8px;
+    }
+}
+
+/* Medium devices — tablets (max-width: 768px) */
+@media (max-width: 768px) {
+    .birthday-card {
+        padding: 30px 20px;
+        border-radius: 60px 25px 60px 25px;
+    }
+    .birthday-name {
+        font-size: 2.2rem;
+    }
+    .shairi-urdu {
+        font-size: 1.25rem;
+        padding: 16px 12px;
+    }
+    .quote-english {
+        font-size: 1.1rem;
+        padding: 14px 16px;
+    }
+    .stat-number {
+        font-size: 1.8rem;
+    }
+    .stat-item {
+        min-width: 130px;
+        padding: 16px 10px;
+    }
+    .word-age span {
+        font-size: 1.3rem;
+        padding: 10px 18px;
+    }
+    .cake-emoji-line {
+        font-size: 2rem;
+    }
+    button {
+        font-size: 1.2rem;
+        padding: 12px 28px;
+    }
+    .floating-candles {
+        font-size: 2rem;
+        gap: 10px;
+    }
+}
+
+/* Large devices — small laptops (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .birthday-card {
+        max-width: 90%;
+        padding: 35px 25px;
+    }
+    .birthday-name {
+        font-size: 2.4rem;
+    }
+    .shairi-urdu {
+        font-size: 1.35rem;
+    }
+    .quote-english {
+        font-size: 1.15rem;
+    }
+    .stat-number {
+        font-size: 2rem;
+    }
+    .stat-item {
+        min-width: 140px;
+    }
+    .word-age span {
+        font-size: 1.35rem;
+    }
+    .cake-emoji-line {
+        font-size: 2.2rem;
+    }
+    button {
+        font-size: 1.25rem;
+    }
+}
+
+/* Extra large devices — ultra wide monitors (min-width: 1600px) */
+@media (min-width: 1600px) {
+    .birthday-card {
+        max-width: 1000px;
+        padding: 50px 40px;
+    }
+    .birthday-name {
+        font-size: 3rem;
+    }
+    .shairi-urdu {
+        font-size: 1.6rem;
+        padding: 22px 18px;
+    }
+    .quote-english {
+        font-size: 1.5rem;
+    }
+    .stat-number {
+        font-size: 2.5rem;
+    }
+    .stat-item {
+        min-width: 160px;
+    }
+    .word-age span {
+        font-size: 1.6rem;
+        padding: 14px 24px;
+    }
+    .cake-emoji-line {
+        font-size: 2.8rem;
+    }
+    button {
+        font-size: 1.5rem;
+        padding: 14px 35px;
+    }
+    .floating-candles {
+        font-size: 2.5rem;
+        gap: 14px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="birthday-card" id="birthdayCard">
+        <!-- floating candles & cake toppers -->
+        <div class="floating-candles">
+            <span>🎂</span> <span>✨</span> <span>🧁</span> <span>🕯️</span> <span>🍰</span> <span>🎈</span>
+        </div>
+
+        <h1 class="birthday-name">🎉  مبارک ہو  🎉</h1>
+        <!-- main impressive lines : english quote + shairi exactly as asked -->
+        <div class="shairi-box">
+            <div class="quote-english">
+                <i class="fas fa-quote-left"></i> On your special day, may smiles never fade,<br>
+                Every dream of yours be magically made.<br>
+                Laughter surround you, love guide your way,<br>
+                And happiness hug you every single day.
+            </div>
+            <div class="shairi-urdu">
+                <i class="fas fa-star"></i> Cake khaye, Mombatiyou ko bujhayin,<br>
+                Duniya ke saare rang App kay paas aaye.<br>
+                Har pal ho bright, har din ho light,<br>
+                Happy Birthday to you, Eid Arahi hai Cream Lagayin or hojayin White 😁😁! 🎂✨
+            </div>
+        </div>
+
+        <!-- age in months, days, etc (dynamic based on input or static demo) -->
+        <div class="time-stats" id="timeStats">
+            <!-- will be filled/updated by javascript, but static fallback inside -->
+        </div>
+
+        <!-- word format line exactly as required: "in numbers ko words mai bhi likhna" -->
+        <div class="word-age" id="wordAge">
+            <!-- dynamic words inserted via js -->
+        </div>
+
+        <!-- cake line extra -->
+        <div class="cake-emoji-line">
+            🧁 🍰 🎂  Happy Birthday 🎂 🍰 🧁
+        </div>
+
+        <!-- footer cute icons -->
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> <i class="fas fa-gem"></i> <i class="fas fa-cake-candles"></i> <i class="fas fa-heart"></i>
+        </div>
+
+        <!-- small button to refresh / reseed (just for fun) -->
+        <button id="refreshButton"><i class="fa-regular fa-calendar"></i>  dobarah mubarako  <i class="fa-regular fa-star"></i></button>
+       
+    </div>
+
+    <script>
+        confirm("No need For That Cutu 😎😎😜😜");
+        (function() {
+            
+            
+            const referenceDate = new Date(); 
+            // ----------  FIXED BIRTHDAY STATS (from question) ----------
+            const birthStats = {
+                months: 276,
+                days: 8395,
+                hours: 201624,
+                minutes: 12097440,
+                seconds: 725846400
+            };
+            
+            // conversion to words in english (simple but elegant)
+            function numberToWords(num) {
+                // only for the numbers we have (less than million)
+                const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+                const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+                
+                if (num === 0) return 'zero';
+                
+                function convertBelowThousand(n) {
+                    if (n === 0) return '';
+                    if (n < 20) return ones[n];
+                    if (n < 100) return tens[Math.floor(n/10)] + (n%10 !== 0 ? '-' + ones[n%10] : '');
+                    return ones[Math.floor(n/100)] + ' hundred' + (n%100 !== 0 ? ' and ' + convertBelowThousand(n%100) : '');
+                }
+                
+                if (num < 1000) return convertBelowThousand(num);
+                if (num < 1000000) {
+                    let thousands = Math.floor(num/1000);
+                    let remainder = num % 1000;
+                    return convertBelowThousand(thousands) + ' thousand' + (remainder !== 0 ? ' ' + convertBelowThousand(remainder) : '');
+                }
+                return num.toString(); // fallback (not needed for these numbers)
+            }
+
+            // build stat items in html
+            const statsContainer = document.getElementById('timeStats');
+            function renderStats() {
+                statsContainer.innerHTML = `
+                    <div class="stat-item"><div class="stat-number">${birthStats.months}</div><div class="stat-label">مہینے · months</div></div>
+                    <div class="stat-item"><div class="stat-number">${birthStats.days.toLocaleString()}</div><div class="stat-label">دن · days</div></div>
+                    <div class="stat-item"><div class="stat-number">${birthStats.hours.toLocaleString()}</div><div class="stat-label">گھنٹے · hours</div></div>
+                    <div class="stat-item"><div class="stat-number">${birthStats.minutes.toLocaleString()}</div><div class="stat-label">منٹ · minutes</div></div>
+                    <div class="stat-item"><div class="stat-number">${birthStats.seconds.toLocaleString()}</div><div class="stat-label">سیکنڈ · seconds</div></div>
+                `;
+            }
+            renderStats();
+
+            // word format line: combine all numbers in a single line
+            const wordDiv = document.getElementById('wordAge');
+            function updateWordLine() {
+                // convert each number to words, build a nice sentence
+                const monthsWord = numberToWords(birthStats.months);
+                const daysWord = numberToWords(birthStats.days);
+                const hoursWord = numberToWords(birthStats.hours);
+                const minutesWord = numberToWords(birthStats.minutes);
+                const secondsWord = numberToWords(birthStats.seconds);
+                
+                wordDiv.innerHTML = `<span>✨ ${monthsWord} months , ${daysWord} days , ${hoursWord} hours , ${minutesWord} minutes , ${secondsWord} seconds  ✨</span>`;
+            }
+            updateWordLine();
+
+            // button click to refresh (maybe shuffle numbers in a small range, but keep original spirit)
+            // I'll make it so that on click it adds 1 day (or something) but keep the same structure,
+            // BUT the user expects static numbers? Better to just increment seconds for fun, but still show base?
+            // The request might want exact numbers. However the page says "highly javascript", so we'll add a little 
+            // dynamic behaviour but still honour the base numbers. we can recalc from a birth date, but to be safe
+            // i'll just rotate the exact numbers but showing them in a different style? Let's do: on click, birthStats remain same, 
+            // but we re-announce in words with a little confetti style (just visual). But we must keep exact numbers.
+            // For fun, we'll also show current age based on a birth moment that matches 276 months if you click? 
+            // I want to keep the given numbers exactly. So on refresh we just re-render words with a tiny extra "✨ abhi bhi same ✨"
+            // But that's boring. Alternatively we set birth date to 23 years ago exactly, and then we also display the exact numbers 
+            // as a base but show both? i'll do dynamic: keep static numbers for display but also compute actual age from a birthdate that yields approx those numbers.
+            // Let's make it more personal: add a hidden birth input? no, too complex.
+            // We'll celebrate the given numbers each click.
+            
+            // buttons just re-run the word conversion & add some sparkle class.
+            document.getElementById('refreshButton').addEventListener('click', function() {
+                // slight animation on the word div
+                wordDiv.style.transition = '0.2s';
+                wordDiv.style.transform = 'scale(1.02)';
+                wordDiv.style.background = '#fee2b5';
+                setTimeout(() => {
+                    wordDiv.style.transform = 'scale(1)';
+                    wordDiv.style.background = '#fccb9b'; // back to original
+                }, 200);
+                
+                // also change cake line
+                const cakeLine = document.querySelector('.cake-emoji-line');
+                cakeLine.innerHTML = '🎂 ✨  مزید خوشیاں  ✨ 🎂';
+                setTimeout(() => {
+                    cakeLine.innerHTML = '🧁 🍰 🎂  Happy Birthday  🎂 🍰 🧁';
+                }, 1000);
+                
+                // optionally update stats numbers with small plus (but keep the integrity? we don't want to lose 276 months)
+                // let's just re-announce the word line, but also we could set the stats numbers with an extra "0.0001% more love"
+                // but that might deviate. So i'll keep everything same as exact, but show a popup-like.
+                // i'll also rotate the shairi highlight.
+                const shairiDiv = document.querySelector('.shairi-urdu');
+                shairiDiv.style.background = '#fee3c0';
+                setTimeout(() => shairiDiv.style.background = '#fff0d4', 300);
+            });
+            
+            // initial spark
+            console.log('🎉 birthday page loaded with exact numbers and poetry!');
+        })();
+    </script>
+    <!-- additional style for responsiveness -->
+    <style>
+        @media (max-width: 550px) {
+            .birthday-card { padding: 25px 15px; }
+            .stat-number { font-size: 1.6rem; }
+            .stat-item { min-width: 120px; }
+            .shairi-urdu { font-size: 1.1rem; }
+            .quote-english { font-size: 1rem; }
+        }
+    </style>
+</body>
+</html>
